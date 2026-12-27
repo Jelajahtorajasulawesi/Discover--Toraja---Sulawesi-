@@ -1,244 +1,3180 @@
 
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discover Toraja - Local Tour Guide</title>
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#faf8f2;color:#333}
-header{background:#56351f;color:white;text-align:center;padding:30px 15px}
-header h1{font-size:32px;margin:5px}
-nav{background:#eee;text-align:center;padding:15px}
-button{padding:10px;margin:3px;border:0;border-radius:6px;cursor:pointer}
-.hero{text-align:center;padding:35px 18px;background:#e9dfce}
-.hero img{width:100%;max-width:650px;border-radius:12px}
-section{max-width:750px;margin:auto;padding:25px 20px}
-h2{color:#80502d}
-.contact{background:#56351f;color:white;text-align:center;padding:30px}
-.contact h2{color:white}
-.whatsapp{display:inline-block;background:#20a45a;color:white;padding:14px 22px;text-decoration:none;border-radius:8px;font-weight:bold}
-footer{text-align:center;padding:20px;background:#332318;color:white}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>DISCOVER TORAJA</h1>
-<p>Explore Culture, Nature & Tradition</p>
-<p>Experience Toraja with a Local Guide</p>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
 </header>
 
 <nav>
-<button onclick="lang='en';show()">🇬🇧 English</button>
-<button onclick="lang='es';show()">🇪🇸 Español</button>
-<button onclick="lang='id';show()">🇮🇩 Indonesia</button>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
 </nav>
 
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1000" alt="Nature">
-<h2 id="welcome">Welcome to Toraja!</h2>
-<p id="intro">Discover the beauty and culture of Toraja, Indonesia.</p>
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
 </div>
 
-<section>
-<h2 id="aboutTitle">About Your Guide</h2>
-<p id="about">Hello! My name is Abdul Rasyid Pasabuan. I am a local tour guide in Toraja. I speak English, Spanish and Indonesian.</p>
-
-<h2 id="tourTitle">Our Tours</h2>
-<ul id="tours">
-<li>Toraja Cultural Tours</li>
-<li>Traditional Villages and Tongkonan Houses</li>
-<li>Nature and Mountain Adventures</li>
-<li>Private Guided Tours</li>
-</ul>
-
-<h2 id="cultureTitle">Discover Toraja Culture</h2>
-<p id="culture">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
 </section>
 
-<div class="contact">
-<h2 id="contactTitle">Contact Your Local Guide</h2>
-<p>Abdul Rasyid Pasabuan</p>
-<p>English | Español | Bahasa Indonesia</p>
-<a class="whatsapp" href="https://wa.me/6282260187911">WhatsApp Booking</a>
-</div>
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
 
 <footer>
-Discover Toraja - Indonesia
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
 </footer>
 
 <script>
-let lang='en';
-function show(){
-const data={
-en:[
-"Welcome to Toraja!",
-"Discover the beauty and culture of Toraja, Indonesia.",
-"About Your Guide",
-"Hello! My name is Abdul Rasyid Pasabuan. I am a local tour guide in Toraja. I speak English, Spanish and Indonesian.",
-"Our Tours",
-["Toraja Cultural Tours","Traditional Villages and Tongkonan Houses","Nature and Mountain Adventures","Private Guided Tours"],
-"Discover Toraja Culture",
-"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
-"Contact Your Local Guide"
-],
-es:[
-"¡Bienvenidos a Toraja!",
-"Descubre la belleza y la cultura de Toraja, Indonesia.",
-"Sobre su Guía",
-"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local en Toraja. Hablo inglés, español e indonesio.",
-"Nuestros Tours",
-["Tours culturales de Toraja","Pueblos tradicionales y casas Tongkonan","Naturaleza y aventuras en la montaña","Tours privados con guía"],
-"Descubre la Cultura de Toraja",
-"Explora las casas tradicionales, las costumbres locales y los hermosos paisajes de Toraja.",
-"Contacta con tu Guía Local"
-],
-id:[
-"Selamat Datang di Toraja!",
-"Temukan keindahan dan budaya Toraja, Indonesia.",
-"Tentang Pemandu Wisata",
-"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal di Toraja. Saya berbicara bahasa Inggris, Spanyol dan Indonesia.",
-"Paket Wisata Kami",
-["Wisata Budaya Toraja","Desa Tradisional dan Rumah Tongkonan","Wisata Alam dan Petualangan Gunung","Wisata Privat dengan Pemandu"],
-"Jelajahi Budaya Toraja",
-"Jelajahi rumah adat, tradisi lokal, pemandangan alam dan warisan budaya Toraja.",
-"Hubungi Pemandu Lokal"
-]};
-let d=data[lang];
-document.getElementById('welcome').textContent=d[0];
-document.getElementById('intro').textContent=d[1];
-document.getElementById('aboutTitle').textContent=d[2];
-document.getElementById('about').textContent=d[3];
-document.getElementById('tourTitle').textContent=d[4];
-document.getElementById('tours').innerHTML=d[5].map(x=>'<li>'+x+'</li>').join('');
-document.getElementById('cultureTitle').textContent=d[6];
-document.getElementById('culture').textContent=d[7];
-document.getElementById('contactTitle').textContent=d[8];
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
 }
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
 </script>
+
 </body>
 </html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Discover Toraja - Local Tour Guide</title>
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#faf8f2;color:#333}
-header{background:#56351f;color:white;text-align:center;padding:30px 15px}
-header h1{font-size:32px;margin:5px}
-nav{background:#eee;text-align:center;padding:15px}
-button{padding:10px;margin:3px;border:0;border-radius:6px;cursor:pointer}
-.hero{text-align:center;padding:35px 18px;background:#e9dfce}
-.hero img{width:100%;max-width:650px;border-radius:12px}
-section{max-width:750px;margin:auto;padding:25px 20px}
-h2{color:#80502d}
-.contact{background:#56351f;color:white;text-align:center;padding:30px}
-.contact h2{color:white}
-.whatsapp{display:inline-block;background:#20a45a;color:white;padding:14px 22px;text-decoration:none;border-radius:8px;font-weight:bold}
-footer{text-align:center;padding:20px;background:#332318;color:white}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>DISCOVER TORAJA</h1>
-<p>Explore Culture, Nature & Tradition</p>
-<p>Experience Toraja with a Local Guide</p>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
 </header>
 
 <nav>
-<button onclick="lang='en';show()">🇬🇧 English</button>
-<button onclick="lang='es';show()">🇪🇸 Español</button>
-<button onclick="lang='id';show()">🇮🇩 Indonesia</button>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
 </nav>
 
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1000" alt="Nature">
-<h2 id="welcome">Welcome to Toraja!</h2>
-<p id="intro">Discover the beauty and culture of Toraja, Indonesia.</p>
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
 </div>
 
-<section>
-<h2 id="aboutTitle">About Your Guide</h2>
-<p id="about">Hello! My name is Abdul Rasyid Pasabuan. I am a local tour guide in Toraja. I speak English, Spanish and Indonesian.</p>
-
-<h2 id="tourTitle">Our Tours</h2>
-<ul id="tours">
-<li>Toraja Cultural Tours</li>
-<li>Traditional Villages and Tongkonan Houses</li>
-<li>Nature and Mountain Adventures</li>
-<li>Private Guided Tours</li>
-</ul>
-
-<h2 id="cultureTitle">Discover Toraja Culture</h2>
-<p id="culture">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
 </section>
 
-<div class="contact">
-<h2 id="contactTitle">Contact Your Local Guide</h2>
-<p>Abdul Rasyid Pasabuan</p>
-<p>English | Español | Bahasa Indonesia</p>
-<a class="whatsapp" href="https://wa.me/6282260187911">WhatsApp Booking</a>
-</div>
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
 
 <footer>
-Discover Toraja - Indonesia
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
 </footer>
 
 <script>
-let lang='en';
-function show(){
-const data={
-en:[
-"Welcome to Toraja!",
-"Discover the beauty and culture of Toraja, Indonesia.",
-"About Your Guide",
-"Hello! My name is Abdul Rasyid Pasabuan. I am a local tour guide in Toraja. I speak English, Spanish and Indonesian.",
-"Our Tours",
-["Toraja Cultural Tours","Traditional Villages and Tongkonan Houses","Nature and Mountain Adventures","Private Guided Tours"],
-"Discover Toraja Culture",
-"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
-"Contact Your Local Guide"
-],
-es:[
-"¡Bienvenidos a Toraja!",
-"Descubre la belleza y la cultura de Toraja, Indonesia.",
-"Sobre su Guía",
-"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local en Toraja. Hablo inglés, español e indonesio.",
-"Nuestros Tours",
-["Tours culturales de Toraja","Pueblos tradicionales y casas Tongkonan","Naturaleza y aventuras en la montaña","Tours privados con guía"],
-"Descubre la Cultura de Toraja",
-"Explora las casas tradicionales, las costumbres locales y los hermosos paisajes de Toraja.",
-"Contacta con tu Guía Local"
-],
-id:[
-"Selamat Datang di Toraja!",
-"Temukan keindahan dan budaya Toraja, Indonesia.",
-"Tentang Pemandu Wisata",
-"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal di Toraja. Saya berbicara bahasa Inggris, Spanyol dan Indonesia.",
-"Paket Wisata Kami",
-["Wisata Budaya Toraja","Desa Tradisional dan Rumah Tongkonan","Wisata Alam dan Petualangan Gunung","Wisata Privat dengan Pemandu"],
-"Jelajahi Budaya Toraja",
-"Jelajahi rumah adat, tradisi lokal, pemandangan alam dan warisan budaya Toraja.",
-"Hubungi Pemandu Lokal"
-]};
-let d=data[lang];
-document.getElementById('welcome').textContent=d[0];
-document.getElementById('intro').textContent=d[1];
-document.getElementById('aboutTitle').textContent=d[2];
-document.getElementById('about').textContent=d[3];
-document.getElementById('tourTitle').textContent=d[4];
-document.getElementById('tours').innerHTML=d[5].map(x=>'<li>'+x+'</li>').join('');
-document.getElementById('cultureTitle').textContent=d[6];
-document.getElementById('culture').textContent=d[7];
-document.getElementById('contactTitle').textContent=d[8];
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
 }
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
 </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover Toraja with Abdul Rasyid Pasabuan, a local Toraja tour guide. Explore culture, nature and tradition.">
+<title>Discover Toraja | Local Tour Guide</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #faf8f3;
+  line-height: 1.7;
+}
+header {
+  background: #29251f;
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+.logo span { color: #e5b65c; }
+.languages { display: flex; gap: 7px; }
+.languages button {
+  border: 1px solid #e5b65c;
+  background: transparent;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.languages button.active,
+.languages button:hover {
+  background: #e5b65c;
+  color: #29251f;
+}
+nav {
+  background: #40372c;
+  padding: 12px 6%;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: #e5b65c; }
+.hero {
+  min-height: 490px;
+  background: linear-gradient(#0006,#0008),
+  url("foto-abdul.jpg") center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 65px 8%;
+}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: clamp(36px,6vw,58px); line-height: 1.15; }
+.hero p { font-size: 19px; margin: 20px 0; }
+.btn {
+  display: inline-block;
+  background: #d8a64c;
+  color: #211b12;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 6px;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+.btn:hover { background: #f0c976; }
+section { padding: 65px 8%; }
+.section-title {
+  text-align: center;
+  color: #79542a;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+.intro { max-width: 850px; margin: auto; text-align: center; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 3px 15px #00000012;
+}
+.card h3 { color: #79542a; margin-bottom: 10px; }
+.guide { background: #eee8dc; }
+.contact { text-align: center; background: #29251f; color: white; }
+.contact .section-title { color: #e5b65c; }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #191713;
+  color: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Discover <span>Toraja</span></div>
+  <div class="languages">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+    <button data-lang="id">Indonesia</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#home" data-i18n="navHome">Home</a>
+  <a href="#about" data-i18n="navAbout">About</a>
+  <a href="#tours" data-i18n="navTours">Tours</a>
+  <a href="#culture" data-i18n="navCulture">Culture</a>
+  <a href="#contact" data-i18n="navContact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1 data-i18n="heroTitle">Welcome to Toraja</h1>
+    <p data-i18n="heroText">Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.</p>
+    <a class="btn" href="#tours" data-i18n="explore">Explore Toraja</a>
+    <a class="btn" href="https://wa.me/6282260187911" target="_blank" rel="noopener" data-i18n="book">Book Your Tour</a>
+  </div>
+</div>
+
+<section id="about" class="guide">
+  <h2 class="section-title" data-i18n="aboutTitle">About Your Local Guide</h2>
+  <div class="intro">
+    <h3>Abdul Rasyid Pasabuan</h3>
+    <p data-i18n="aboutText">Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.</p>
+  </div>
+</section>
+
+<section id="tours">
+  <h2 class="section-title" data-i18n="tourTitle">Explore Our Tours</h2>
+  <div class="cards">
+    <div class="card">
+      <h3 data-i18n="tour1">Toraja Culture Tour</h3>
+      <p data-i18n="tour1Text">Discover the fascinating traditions and cultural heritage of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour2">Traditional Villages</h3>
+      <p data-i18n="tour2Text">Visit traditional villages and admire the beautiful Tongkonan houses.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour3">Nature and Mountain Adventure</h3>
+      <p data-i18n="tour3Text">Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tour4">Private Guided Tours</h3>
+      <p data-i18n="tour4Text">Enjoy a personal tour designed around your interests and schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="guide">
+  <h2 class="section-title" data-i18n="cultureTitle">Discover Toraja Culture</h2>
+  <div class="intro">
+    <p data-i18n="cultureText">Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title" data-i18n="contactTitle">Contact Your Local Guide</h2>
+  <h3>Abdul Rasyid Pasabuan</h3>
+  <p data-i18n="contactText">Plan your Toraja experience with a local guide.</p>
+  <p>WhatsApp: +62 822-6018-7911</p>
+  <a class="btn" href="https://wa.me/6282260187911?text=Hello%20Abdul,%20I%20would%20like%20to%20book%20a%20Toraja%20tour." target="_blank" rel="noopener" data-i18n="whatsapp">WhatsApp Booking</a>
+</section>
+
+<footer>
+  © 2026 Discover Toraja Sulawesi | Local Guide Abdul Rasyid Pasabuan
+</footer>
+
+<script>
+const translations = {
+en: {
+navHome:"Home",navAbout:"About",navTours:"Tours",navCulture:"Culture",navContact:"Contact",
+heroTitle:"Welcome to Toraja",
+heroText:"Discover the beauty, culture and traditions of Toraja, South Sulawesi, Indonesia.",
+explore:"Explore Toraja",book:"Book Your Tour",
+aboutTitle:"About Your Local Guide",
+aboutText:"Hello! My name is Abdul Rasyid Pasabuan. I am a local Toraja tour guide. Let me help you discover the culture, nature and traditions of my homeland.",
+tourTitle:"Explore Our Tours",
+tour1:"Toraja Culture Tour",tour1Text:"Discover the fascinating traditions and cultural heritage of Toraja.",
+tour2:"Traditional Villages",tour2Text:"Visit traditional villages and admire the beautiful Tongkonan houses.",
+tour3:"Nature and Mountain Adventure",tour3Text:"Enjoy beautiful landscapes, mountains and the natural beauty of Toraja.",
+tour4:"Private Guided Tours",tour4Text:"Enjoy a personal tour designed around your interests and schedule.",
+cultureTitle:"Discover Toraja Culture",
+cultureText:"Explore traditional houses, local traditions, beautiful landscapes and the unique heritage of Toraja.",
+contactTitle:"Contact Your Local Guide",
+contactText:"Plan your Toraja experience with a local guide.",
+whatsapp:"WhatsApp Booking"
+},
+es: {
+navHome:"Inicio",navAbout:"Sobre mí",navTours:"Excursiones",navCulture:"Cultura",navContact:"Contacto",
+heroTitle:"Bienvenidos a Toraja",
+heroText:"Descubre la belleza, la cultura y las tradiciones de Toraja, Sulawesi del Sur, Indonesia.",
+explore:"Explorar Toraja",book:"Reserva tu excursión",
+aboutTitle:"Sobre tu guía local",
+aboutText:"¡Hola! Me llamo Abdul Rasyid Pasabuan. Soy guía turístico local de Toraja. Te ayudaré a descubrir la cultura, la naturaleza y las tradiciones de mi tierra.",
+tourTitle:"Descubre nuestros tours",
+tour1:"Tour cultural de Toraja",tour1Text:"Descubre las fascinantes tradiciones y el patrimonio cultural de Toraja.",
+tour2:"Pueblos tradicionales",tour2Text:"Visita pueblos tradicionales y admira las hermosas casas Tongkonan.",
+tour3:"Naturaleza y aventura en la montaña",tour3Text:"Disfruta de paisajes hermosos, montañas y la naturaleza de Toraja.",
+tour4:"Tours privados con guía",tour4Text:"Disfruta de un recorrido personalizado según tus intereses y horario.",
+cultureTitle:"Descubre la cultura de Toraja",
+cultureText:"Explora casas tradicionales, costumbres locales, hermosos paisajes y el patrimonio único de Toraja.",
+contactTitle:"Contacta con tu guía local",
+contactText:"Planifica tu experiencia en Toraja con un guía local.",
+whatsapp:"Reservar por WhatsApp"
+},
+id: {
+navHome:"Beranda",navAbout:"Tentang Saya",navTours:"Wisata",navCulture:"Budaya",navContact:"Kontak",
+heroTitle:"Selamat Datang di Toraja",
+heroText:"Temukan keindahan, budaya dan tradisi Toraja, Sulawesi Selatan, Indonesia.",
+explore:"Jelajahi Toraja",book:"Pesan Wisata",
+aboutTitle:"Tentang Pemandu Lokal Anda",
+aboutText:"Halo! Nama saya Abdul Rasyid Pasabuan. Saya adalah pemandu wisata lokal Toraja. Mari jelajahi budaya, alam dan tradisi tanah kelahiran saya bersama-sama.",
+tourTitle:"Jelajahi Paket Wisata Kami",
+tour1:"Wisata Budaya Toraja",tour1Text:"Temukan tradisi menarik dan warisan budaya Toraja.",
+tour2:"Desa Tradisional",tour2Text:"Kunjungi desa tradisional dan kagumi rumah adat Tongkonan.",
+tour3:"Petualangan Alam dan Pegunungan",tour3Text:"Nikmati pemandangan indah, pegunungan dan keindahan alam Toraja.",
+tour4:"Wisata Pribadi dengan Pemandu",tour4Text:"Nikmati perjalanan pribadi sesuai minat dan jadwal Anda.",
+cultureTitle:"Temukan Budaya Toraja",
+cultureText:"Jelajahi rumah adat, tradisi lokal, pemandangan alam yang indah dan warisan unik Toraja.",
+contactTitle:"Hubungi Pemandu Lokal Anda",
+contactText:"Rencanakan pengalaman wisata Toraja Anda bersama pemandu lokal.",
+whatsapp:"Pemesanan WhatsApp"
+}
+};
+
+function setLanguage(lang) {
+  const words = translations[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    if (words[key]) element.textContent = words[key];
+  });
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.toggle("active", button.dataset.lang === lang);
+  });
+}
+
+document.querySelectorAll(".languages button").forEach(button => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+setLanguage("en");
+</script>
+
 </body>
 </html>
